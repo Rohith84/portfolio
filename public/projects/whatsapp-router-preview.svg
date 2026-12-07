@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" fill="none">
+  <defs>
+    <linearGradient id="field" x1="56" y1="23" x2="672" y2="403" gradientUnits="userSpaceOnUse"><stop stop-color="#101D2B"/><stop offset=".52" stop-color="#18384A"/><stop offset="1" stop-color="#102B32"/></linearGradient>
+    <linearGradient id="line" x1="139" y1="101" x2="592" y2="304" gradientUnits="userSpaceOnUse"><stop stop-color="#D7E8D8"/><stop offset="1" stop-color="#78D2B5"/></linearGradient>
+    <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".6" fill="#fff" opacity=".15"/><circle cx="6" cy="6" r=".5" fill="#fff" opacity=".1"/></pattern>
+  </defs>
+  <rect width="720" height="420" fill="url(#field)"/>
+  <path d="M42 48h636M42 372h636" stroke="#E3F2E8" stroke-opacity=".28"/>
+  <g fill="#D7E8D8" font-family="Arial,sans-serif" font-size="11" letter-spacing="2"><text x="48" y="36">MESSAGE ROUTER / CONTEXT + RISK</text><text x="520" y="396">NOTIFY · DIGEST · MUTE</text></g>
+  <g stroke="url(#line)" stroke-width="2">
+    <path d="M197 157h88m-88 0v111h88m-88-111 0-54h88M407 103h82v54m-82 0h82v58m-82 60h82v-60"/>
+  </g>
+  <g>
+    <path d="M75 90h142v89H75z" fill="#E5E9E3" stroke="#F3F2E6"/><path d="m97 116 12-10h82v41h-82l-12 10z" fill="#CFDDCE" stroke="#819A91"/>
+    <path d="M106 122h56m-56 10h41m-41 10h48" stroke="#253B3B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M97 227h142v88H97z" fill="#E5E9E3" stroke="#F3F2E6"/><path d="m119 252 12-10h82v41h-82l-12 10z" fill="#CFDDCE" stroke="#819A91"/>
+    <path d="M128 258h56m-56 10h41m-41 10h48" stroke="#253B3B" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g fill="#112530" stroke="#DDEADB" stroke-width="1.5">
+    <rect x="285" y="72" width="122" height="62" rx="4"/><rect x="285" y="177" width="122" height="62" rx="4"/><rect x="285" y="270" width="122" height="62" rx="4"/>
+  </g>
+  <g fill="#E9F0E6" font-family="Arial,sans-serif" font-size="9" letter-spacing="1"><text x="311" y="98">OCR / VOICE</text><text x="311" y="113">EXTRACTION</text><text x="302" y="204">USER CONTEXT</text><text x="313" y="219">+ RETRIEVAL</text><text x="303" y="296">RULES / RISK</text><text x="311" y="311">DECISION FUSION</text></g>
+  <g stroke="#DBE9D8" stroke-width="1"><path d="M304 83h84M304 188h84M304 281h84" stroke-opacity=".3"/></g>
+  <g fill="#DDE8D9" stroke="#304746" stroke-width="2"><rect x="489" y="72" width="151" height="62" rx="31"/><rect x="489" y="177" width="151" height="62" rx="31"/><rect x="489" y="270" width="151" height="62" rx="31"/></g>
+  <g fill="#173334" font-family="Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="1.4"><text x="539" y="108">NOTIFY</text><text x="546" y="213">DIGEST</text><text x="552" y="306">MUTE</text></g>
+  <g fill="#86D5B7"><circle cx="197" cy="157" r="4"/><circle cx="197" cy="103" r="4"/><circle cx="197" cy="268" r="4"/><circle cx="447" cy="103" r="3"/><circle cx="447" cy="235" r="3"/></g>
+  <rect width="720" height="420" fill="url(#grain)"/>
+  <path d="M57 62h606v296H57z" stroke="#E5F2E7" stroke-opacity=".22"/>
+</svg>

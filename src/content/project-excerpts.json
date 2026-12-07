@@ -1,0 +1,66 @@
+{
+  "multi-agent-orchestration": {
+    "file": "backend/app/orchestration/graph.py",
+    "line": 356,
+    "language": "Python",
+    "code": "if not state.get(\"test_passed\", False) and state.get(\"repair_attempts\", 0) < 3:\n    logger.info(\"Quality Gate failed — routing back to Coder for repair (attempt %d/3)\", state.get(\"repair_attempts\"))\n    return \"coder\"",
+    "url": "https://github.com/Rohith84/Multi-Agent-Orchestration-System/blob/2e6601017557ea98831cfc6f31e3d1ced939d7ef/backend/app/orchestration/graph.py#L356-L358",
+    "note": "A failed check reopens the coding stage while the repair counter is below three. An absent test result takes the failure path."
+  },
+  "ai-disease-recognition": {
+    "file": "backend/model.py",
+    "line": 921,
+    "language": "Python",
+    "code": "img_router = np.array(img.resize((224, 224)), dtype=np.float32)\nimg_router = preprocess_input(img_router)\nimg_router_batch = np.expand_dims(img_router, axis=0)\nrouter_preds = self.router_model.predict(img_router_batch, verbose=0)\nrouter_idx = int(np.argmax(router_preds[0]))\nrouter_confidence = float(router_preds[0][router_idx] * 100)",
+    "url": "https://github.com/Rohith84/AIDoc-AI-Disease-Recognition-System/blob/eeb234a2d3ae9f87e1cad004402f45ae8fd9811c/backend/model.py#L921-L926",
+    "note": "The router applies MobileNetV2 preprocessing, creates a one-image batch and selects the most likely image category. The specialist receives a separately normalized tensor."
+  },
+  "web-performance-analyzer": {
+    "file": "src/lib/analysis.functions.ts",
+    "line": 76,
+    "language": "TypeScript",
+    "code": "if (ignoreIds.has(id)) continue;\nconst score = raw?.score;\nif (score == null || score >= 0.9) continue;\nconst severity: Issue[\"severity\"] =\n  score < 0.3 ? \"critical\" : score < 0.5 ? \"high\" : score < 0.75 ? \"medium\" : \"low\";",
+    "url": "https://github.com/Rohith84/AI-Web-Performance-and-Code-Quality-Analyzer/blob/c93a8cf2c1d6f31da54c96260eca30c622921700/src/lib/analysis.functions.ts#L76-L80",
+    "note": "The converter skips excluded and unscored audits. For scores below 0.9 it assigns severity before constructing the issue and the recommendation."
+  },
+  "storysprout": {
+    "file": "backend/agents/orchestrator.py",
+    "line": 61,
+    "language": "Python",
+    "code": "if req.storyType.startswith(\"domain:\"):\n    accurate, corrections = self.fact_check_agent.fact_check(narrative, req)\n    if not accurate and corrections:\n        logger.info(\"Fact Check Agent identified inaccuracies. Regenerating story with corrections...\")\n        narrative = self.narrative_agent.generate_narrative(\n            req, strict=False, fact_corrections=corrections\n        )",
+    "url": "https://github.com/Rohith84/StorySprout/blob/477778fe425340b3fccfbee35fc595400f466ad5/backend/agents/orchestrator.py#L61-L68",
+    "note": "Domain stories take an additional fact-checking branch. Corrections go back into narrative generation before the safety audit sees the pages."
+  },
+  "modernizemap": {
+    "file": "backend/src/main/java/com/modernizemap/readiness/ReadinessEvaluator.java",
+    "line": 165,
+    "language": "Java",
+    "code": "if (!blockingReasons.isEmpty()) {\n\teval.setOutcome(ReadinessOutcome.NOT_READY);\n} else if (hasUnpassedOptional) {\n\teval.setOutcome(ReadinessOutcome.CONDITIONAL);\n} else {\n\teval.setOutcome(ReadinessOutcome.READY);\n}",
+    "url": null,
+    "note": "The evaluator reduces its collected reasons to three outcomes. An unresolved optional validation can produce conditional readiness only after all blockers are cleared."
+  },
+  "whatsapp-notification-router": {
+    "file": "code/decision/validator.py",
+    "line": 64,
+    "language": "Python",
+    "code": "if not valid_evidence_ids:\n    valid_evidence_ids = [\"none\"]\n\n# Limit to top 2 evidence\nvalid_evidence_ids = valid_evidence_ids[:2]",
+    "url": "https://github.com/Rohith84/Whatsapp-Notification-Router-hackerrank-orchestrate-2026-/blob/18705aba17f23a47df63a858edb9343688481b95/code/decision/validator.py#L64-L68",
+    "note": "The final validation stage handles an empty evidence list and bounds the number of references carried into the output."
+  },
+  "buy-or-wait": {
+    "file": "code/engine/plan_ranker.py",
+    "line": 29,
+    "language": "Python",
+    "code": "return (\n    0 if p.completes_by_deadline else 1,\n    len(p.spending_changes),\n    round(p.total_payable_amount, 2),\n    p.start_date,\n    p.number_of_payments,\n    opt_num\n)",
+    "url": "https://github.com/Rohith84/buy-or-wait-agent-hackerrank-orchestrate-sep26/blob/f095326434c5f2bffdb7fc73d809b69e0a75d25a/code/engine/plan_ranker.py#L29-L36",
+    "note": "Safe candidates are sorted lexicographically. A lower cost only breaks a tie after the deadline and spending-change criteria agree."
+  },
+  "ghost-data-still-exists": {
+    "file": "code/state/reconstruct.py",
+    "line": 251,
+    "language": "Python",
+    "code": "if f.record_timestamp:\n    rec_dt = parse_iso8601(f.record_timestamp)\n    if rec_dt and audit_at_dt and rec_dt > audit_at_dt:\n        continue  # Excluded future-dated record",
+    "url": "https://github.com/Rohith84/Ghost-Data-Still-Exists-/blob/1169b8da7f6fbd7a8af5a819c544765cfbb2b5f4/code/state/reconstruct.py#L251-L254",
+    "note": "A timestamp inside an evidence record can disqualify it even after the enclosing evidence has been linked to the case."
+  }
+}

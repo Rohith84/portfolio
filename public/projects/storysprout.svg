@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none">
+  <defs>
+    <linearGradient id="twilight" x1="48" y1="16" x2="542" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#322965"/><stop offset=".55" stop-color="#554481"/><stop offset="1" stop-color="#161D42"/></linearGradient>
+    <linearGradient id="page" x1="180" y1="145" x2="460" y2="258" gradientUnits="userSpaceOnUse"><stop stop-color="#F2E6CD"/><stop offset="1" stop-color="#D4C8AD"/></linearGradient>
+    <pattern id="stipple" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".5" fill="#F1E5CE" opacity=".28"/><circle cx="6" cy="6" r=".45" fill="#F1E5CE" opacity=".18"/></pattern>
+  </defs>
+  <path fill="url(#twilight)" d="M0 0h600v300H0z"/>
+  <path stroke="#F2E8D8" stroke-opacity=".3" d="M20 23h560v254H20z"/>
+  <g stroke="#E9D8B9" stroke-opacity=".34" stroke-width="1"><path d="M36 249c42-31 74-43 124-34m280 12c39-31 78-37 123-28"/><path d="M52 59c31 9 50 27 70 52M476 50c-25 21-35 39-48 65"/></g>
+  <g fill="#F0DBB8" opacity=".8"><path d="m103 64 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM489 93l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM66 172l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5zM530 166l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z"/></g>
+  <g transform="translate(300 158)">
+    <path d="M-142 37c41-9 87-6 142 17 55-23 101-26 142-17V76c-47-11-95-6-142 17-47-23-95-28-142-17z" fill="#181F43" stroke="#E9DCC3" stroke-width="1.7"/>
+    <path d="M-142 37c41-9 87-6 142 17v65C-45 96-93 91-142 102z" fill="url(#page)" stroke="#E9DCC3" stroke-width="1.5"/>
+    <path d="M0 54c55-23 101-26 142-17v65c-47-11-95-6-142 17z" fill="url(#page)" stroke="#E9DCC3" stroke-width="1.5"/>
+    <path d="M0 54v65" stroke="#766C66" stroke-opacity=".58"/>
+    <path d="M-121 52c35-7 67-3 99 11m-99 1c32-6 63-2 94 11m50-13c32-13 61-19 97-18m-97 33c31-12 61-17 97-17" stroke="#827D86" stroke-opacity=".58" stroke-width="1"/>
+    <path d="M0 52c-7-21-6-46 1-75 7 29 8 54-1 75z" fill="#A68C62" stroke="#E3D4B8" stroke-width="1.4"/>
+    <path d="M0-20c-14-24-37-29-56-20 11 19 32 27 56 20zm2-7c13-25 36-30 56-21-10 20-31 29-56 21zM0 4c-19-18-40-18-56-6 14 17 35 20 56 6zm2-2c19-18 40-18 56-6C44 13 23 16 2 2z" fill="#839C85" stroke="#D6CFB4" stroke-width="1.1"/>
+    <path d="M-102 15c-23-9-33-30-27-49 19 2 34 19 27 49zm15-7c-1-24 13-41 35-43 7 18-4 38-35 43zm174 3c24-8 35-28 30-47-20 1-35 18-30 47zm-17-4c2-25-12-42-34-44-8 18 3 39 34 44z" fill="#C78F7E" stroke="#E6D8C2" stroke-width="1"/>
+    <path d="m-91-52 2-17 4 17m85-37 2-16 4 16m88 34 2-13 3 13" stroke="#F0DBB8" stroke-width="1.3"/>
+  </g>
+  <g fill="#EADFCB" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.4"><text x="36" y="40">A BOOK BUILT FROM MEMORY</text><text x="458" y="262">STORY / 04</text></g>
+  <path fill="url(#stipple)" d="M0 0h600v300H0z"/>
+</svg>

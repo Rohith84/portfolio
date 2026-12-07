@@ -1,0 +1,31 @@
+.contact-section {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+.contact-eyebrow { z-index: 1; margin: 0 0 34px; font-size: 11px; letter-spacing: .13em; }
+.contact-title { z-index: 1; margin: 0; font-size: clamp(64px, 11vw, 148px); font-weight: 400; line-height: .91; letter-spacing: -.065em; pointer-events: auto; }
+.contact-title-line { display: block; white-space: nowrap; }
+.contact-title-line + .contact-title-line { margin-top: .25em; }
+.contact-title-word { display: inline-block; white-space: nowrap; }
+.contact-char { position: relative; display: inline-block; height: 1em; overflow: hidden; vertical-align: top; line-height: 1em; }
+.contact-glyph { display: block; height: 1em; line-height: 1em; will-change: transform; }
+.contact-glyph-clone { position: absolute; top: 100%; left: 0; }
+.contact-particles { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: pan-y; }
+.contact-marker { position: absolute; z-index: 1; font-size: 14px; font-weight: 300; }
+.contact-marker-one { top: 18%; left: 15%; }.contact-marker-two { right: 13%; top: 28%; }
+.contact-continue { position: absolute; z-index: 2; bottom: max(30px, env(safe-area-inset-bottom)); display: inline-flex; min-height: 39px; align-items: center; gap: 14px; border-radius: 99px; padding: 0 18px; background: white; color: black; font-size: 9px; font-weight: 550; letter-spacing: .08em; text-decoration: none; transition: transform .35s ease; }
+.contact-continue:hover { transform: translateY(3px); }
+.contact-continue span { display: inline-block; transition: transform .3s ease; }
+.contact-continue:hover span { transform: translateY(3px); }
+.contact-end { position: absolute; bottom: 0; }
+@media (max-width: 640px) { .contact-eyebrow { margin-bottom: 28px; font-size: 9px; }.contact-title { font-size: clamp(60px, 16vw, 90px); }.contact-marker-one { left: 9%; }.contact-marker-two { right: 8%; top: 22%; }.contact-continue { font-size: 8px; } }
+@media (prefers-reduced-motion: reduce) { .contact-continue, .contact-continue span { transition: none; } }

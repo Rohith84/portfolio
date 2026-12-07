@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="50" y1="28" x2="650" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#111735"/><stop offset="1" stop-color="#273DAA"/></linearGradient>
+    <linearGradient id="edge" x1="125" y1="92" x2="592" y2="328" gradientUnits="userSpaceOnUse"><stop stop-color="#E8E4D7"/><stop offset="1" stop-color="#83A2FF"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#DFE4FF" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="720" height="420" fill="url(#bg)"/>
+  <rect width="720" height="420" fill="url(#grid)"/>
+  <path d="M43 48h634M43 372h634" stroke="#E2E6FF" stroke-opacity=".28"/>
+  <g fill="#E8E4D7" font-family="Arial,sans-serif" font-size="11" letter-spacing="2"><text x="48" y="36">MODERNIZEMAP / SYSTEM LANDSCAPE</text><text x="553" y="396">IMPACT TRACE</text></g>
+  <g stroke="url(#edge)" stroke-width="2">
+    <path d="M174 137 310 208M174 283l136-75M310 208l131-89M310 208l131 87M441 119l116 74M441 295l116-102"/>
+  </g>
+  <g fill="#101631" stroke="#DCE3FF" stroke-width="1.5">
+    <rect x="76" y="102" width="114" height="70" rx="4"/><rect x="76" y="248" width="114" height="70" rx="4"/>
+    <rect x="252" y="174" width="116" height="70" rx="4"/><rect x="389" y="84" width="104" height="70" rx="4"/>
+    <rect x="389" y="260" width="104" height="70" rx="4"/><rect x="527" y="158" width="120" height="70" rx="4"/>
+  </g>
+  <g fill="#E8E4D7"><circle cx="89" cy="116" r="3"/><circle cx="89" cy="262" r="3"/><circle cx="265" cy="188" r="3"/><circle cx="402" cy="98" r="3"/><circle cx="402" cy="274" r="3"/><circle cx="540" cy="172" r="3"/></g>
+  <g fill="#F1F2FA" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.2"><text x="101" y="141">APPLICATION</text><text x="99" y="287">DATABASE</text><text x="278" y="213">API GATEWAY</text><text x="416" y="123">BATCH JOB</text><text x="416" y="299">DATA STORE</text><text x="553" y="197">TARGET SYSTEM</text></g>
+  <g stroke="#F0C9A6" stroke-width="1.6"><circle cx="310" cy="209" r="18" fill="#F0C9A6" fill-opacity=".1"/><path d="M310 178v-17m0 96v-17m-30-31h-17m94 0h-17"/></g>
+  <g fill="#AFC2FF"><circle cx="174" cy="137" r="4"/><circle cx="174" cy="283" r="4"/><circle cx="441" cy="119" r="4"/><circle cx="441" cy="295" r="4"/><circle cx="557" cy="193" r="4"/></g>
+  <path d="M57 62h606v296H57z" stroke="#E5E8FF" stroke-opacity=".22"/>
+</svg>

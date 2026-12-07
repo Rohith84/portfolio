@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none">
+  <defs>
+    <linearGradient id="field" x1="36" y1="16" x2="556" y2="293" gradientUnits="userSpaceOnUse"><stop stop-color="#1B238E"/><stop offset=".48" stop-color="#3947D2"/><stop offset="1" stop-color="#10143D"/></linearGradient>
+    <linearGradient id="ribbon" x1="84" y1="49" x2="518" y2="251" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F0D9"/><stop offset=".48" stop-color="#A7BAFF"/><stop offset="1" stop-color="#F5BDA7"/></linearGradient>
+    <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".55" fill="#fff" opacity=".23"/><circle cx="7" cy="6" r=".45" fill="#fff" opacity=".12"/></pattern>
+  </defs>
+  <path fill="url(#field)" d="M0 0h600v300H0z"/>
+  <path stroke="#E4E8FF" stroke-opacity=".18" d="M20 23h560M20 277h560M30 20v260M570 20v260"/>
+  <g opacity=".32" stroke="#E2E7FF" stroke-width=".8"><path d="M40 150h135M425 150h135M300 27v43M300 230v43"/><path d="M44 40h108M448 260h108M44 260h102M454 40h102"/></g>
+  <g stroke="url(#ribbon)" stroke-width="2.2" stroke-linecap="round">
+    <path d="M54 62C134 62 137 117 216 117M54 111C132 111 146 135 216 135M54 189c78 0 92-24 162-24M54 238c80 0 83-55 162-55"/>
+    <path d="M384 117c78 0 80-55 162-55M384 135c69 0 83-24 162-24M384 165c70 0 84 24 162 24M384 183c79 0 82 55 162 55"/>
+  </g>
+  <g fill="#F5F1DC" stroke="#282D8E" stroke-width="2">
+    <path d="M55 56l7 6-7 6-7-6zM55 105l7 6-7 6-7-6zM55 183l7 6-7 6-7-6zM55 232l7 6-7 6-7-6z"/>
+    <path d="M545 56l7 6-7 6-7-6zM545 105l7 6-7 6-7-6zM545 183l7 6-7 6-7-6zM545 232l7 6-7 6-7-6z"/>
+  </g>
+  <g transform="translate(300 150)">
+    <path d="M0-91 76-47 76 42 0 88-76 42-76-47z" fill="#222978" stroke="#F2EEDB" stroke-width="2.5"/>
+    <path d="M0-74 60-39 60 34 0 69-60 34-60-39z" fill="url(#ribbon)" fill-opacity=".1" stroke="#B7C5FF" stroke-width="1.1"/>
+    <path d="M-30-27h60v54h-60z" stroke="#F4F0DC" stroke-width="1.7"/>
+    <path d="M-19-14h38M-19-3h27M-19 8h33M-19 19h19" stroke="#E4E8FF" stroke-width="2" stroke-linecap="round"/>
+    <path d="m0-52 6 10 12 2-9 8 2 12-11-6-11 6 2-12-9-8 12-2z" fill="#F2C9A8" stroke="#272D89" stroke-width="1.2"/>
+    <circle r="3.2" fill="#F5F1DC"/>
+  </g>
+  <g fill="#F2EEDB" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.4"><text x="35" y="35">SUPERVISOR / 01</text><text x="465" y="35">HUMAN GATE</text><text x="37" y="267">PLAN · RESEARCH · BUILD</text><text x="432" y="267">TEST · REVIEW</text></g>
+  <path fill="url(#grain)" d="M0 0h600v300H0z"/>
+</svg>

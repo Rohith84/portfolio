@@ -1,0 +1,34 @@
+#skills {
+  --slot: max(180px, 15vw);
+  position: relative;
+  min-height: 100svh;
+  padding: 25svh 0 11.8vw;
+  overflow: clip;
+  background: #000;
+  color: #f0f1fa;
+}
+.skills-heading { margin: 0 5vw; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.skills-heading h2 { margin: 0; font-size: max(48px, 4vw); line-height: 1.15; letter-spacing: -.035em; font-weight: 400; }
+.skills-heading p { align-self: flex-start; margin: .7vw 0 0; width: max(147px, 12.25vw); font-size: max(10.5px, .875vw); line-height: 1.2; text-align: right; }
+.skills-rows { margin-top: 1.25vw; }
+.skills-group { display: flex; flex-wrap: wrap; justify-content: center; list-style: none; padding: 0; margin: 0; }
+.skills-group[aria-hidden] { display: none; }
+.skills-group li { width: var(--slot); height: var(--slot); flex: none; display: grid; place-items: center; }
+.skills-group img { display: block; height: auto; filter: brightness(0) invert(1); }
+.skills-moving .skills-track { display: flex; width: max-content; will-change: transform; }
+.skills-moving .skills-group { display: flex; flex-wrap: nowrap; flex: none; }
+.skills-moving .skills-track + .skills-track { margin-top: -2vw; }
+@media (scripting: none) {
+  #skills .skills-track { display: block; width: auto; margin: 0; will-change: auto; }
+  #skills .skills-group { flex-wrap: wrap; }
+  #skills .skills-group[aria-hidden] { display: none; }
+}
+@media (max-width: 900px) {
+  #skills { --slot: 144px; padding: calc(clamp(15px, 3.25vw, 25px) + 28vw) 0 96px; }
+  .skills-heading { margin: 0 clamp(15px, 3.25vw, 25px); flex-direction: column; align-items: stretch; gap: 57.6px; }
+  .skills-heading h2 { font-size: 14vw; line-height: 1.05; text-align: center; }
+  .skills-heading p { width: min(74vw, 288px); margin: 0 auto; font-size: 14.4px; text-align: center; }
+  .skills-rows { margin-top: 36px; }
+  .skills-moving .skills-track + .skills-track { margin-top: -24px; }
+  #skills:not(.skills-moving) .skills-group li { width: 30vw; height: 24vw; }
+}

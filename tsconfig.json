@@ -1,0 +1,59 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".next-about/types/**/*.ts",
+    ".next-case-dev-3000/types/**/*.ts",
+    ".next-certs-quality/types/**/*.ts",
+    ".next-certs-restored/types/**/*.ts",
+    ".next-contact-integrated-20261204/types/**/*.ts",
+    ".next-contact-preview/types/**/*.ts",
+    ".next-dev-experience/types/**/*.ts",
+    ".next-education-live-20261130/types/**/*.ts",
+    ".next-education-live/types/**/*.ts",
+    ".next-exp-build/types/**/*.ts",
+    ".next-exp-docs/types/**/*.ts",
+    ".next-fluid/types/**/*.ts",
+    ".next-personal/types/**/*.ts",
+    ".next-prod/types/**/*.ts",
+    ".next-studies-build/types/**/*.ts",
+    ".next-studies-dev/types/**/*.ts",
+    ".next-studies-final/types/**/*.ts",
+    ".next-technical-review/types/**/*.ts",
+    ".next/types/**/*.ts",
+    "next-env.d.ts",
+    ".next-technical-dec05-verified/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

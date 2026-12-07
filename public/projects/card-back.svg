@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" fill="none">
+  <defs>
+    <linearGradient id="blue" x1="32" y1="24" x2="568" y2="816" gradientUnits="userSpaceOnUse"><stop stop-color="#2940FF"/><stop offset=".5" stop-color="#152BE5"/><stop offset="1" stop-color="#101C96"/></linearGradient>
+    <pattern id="guilloche" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M-14 14C-14-1 14-1 14 14s28 15 28 0M0-14C15-14 15 14 0 14s-15 28 0 28" stroke="#E8E9FF" stroke-opacity=".43" stroke-width=".8"/></pattern>
+  </defs>
+  <rect width="600" height="840" fill="url(#blue)"/>
+  <rect x="19" y="19" width="562" height="802" rx="10" stroke="#F0F0FF" stroke-width="2"/>
+  <rect x="29" y="29" width="542" height="782" rx="7" stroke="#D9DBFF" stroke-opacity=".7"/>
+  <rect x="42" y="42" width="516" height="756" fill="url(#guilloche)"/>
+  <rect x="67" y="67" width="466" height="706" rx="4" stroke="#F1F1FF" stroke-width="1.4"/>
+  <g stroke="#F0F0FF" stroke-width="2" opacity=".92">
+    <path d="M89 148c37-53 91-74 154-63m-154 88c53-61 124-78 193-64M511 148c-37-53-91-74-154-63m154 88c-53-61-124-78-193-64"/>
+    <path d="M89 692c37 53 91 74 154 63m-154-88c53 61 124 78 193 64m229-39c-37 53-91 74-154 63m154-88c-53 61-124 78-193 64"/>
+  </g>
+  <g fill="#F0F0FF" stroke="#263BEA" stroke-width="2">
+    <path d="M89 91h36v36H89zM475 91h36v36h-36zM89 713h36v36H89zM475 713h36v36h-36z" transform="rotate(45 107 109)"/>
+    <circle cx="107" cy="109" r="4"/><circle cx="493" cy="109" r="4"/><circle cx="107" cy="731" r="4"/><circle cx="493" cy="731" r="4"/>
+  </g>
+  <g transform="translate(300 420)" stroke="#F2F2FF">
+    <path d="M0-167c92 54 122 123 0 167 122 44 92 113 0 167-92-54-122-123 0-167-122-44-92-113 0-167z" stroke-width="2.4"/>
+    <path d="M0-129c72 43 91 94 0 129 91 35 72 86 0 129-72-43-91-94 0-129-91-35-72-86 0-129z" stroke-opacity=".85"/>
+    <path d="M-100 0c32-81 68-113 100-100 32-13 68 19 100 100-32 81-68 113-100 100C-32 113-68 81-100 0z" stroke-width="1.7"/>
+    <path d="M-70 0c24-54 48-74 70-65 22-9 46 11 70 65-24 54-48 74-70 65-22 9-46-11-70-65z" stroke-opacity=".8"/>
+    <circle r="32" stroke-width="2"/><circle r="20" stroke-opacity=".8"/><circle r="5" fill="#F2F2FF"/>
+  </g>
+  <g fill="#F1F1FF"><path d="m300 119 5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1zM300 684l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z"/></g>
+  <path d="M300 77v54M300 709v54M75 420h56M469 420h56" stroke="#F2F2FF" stroke-opacity=".84" stroke-width="1.5"/>
+  <g fill="#F3F3FF" font-family="Georgia,serif" font-size="12" letter-spacing="3"><text x="144" y="103">SELECTED WORK</text><text x="147" y="752">ROHITH M · 2026</text></g>
+</svg>
