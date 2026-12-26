@@ -2,6 +2,7 @@
 
 import { useRef, type CSSProperties } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,6 +13,7 @@ import './projects.css';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function SelectedProjects({ paused }: { paused: boolean }) {
+  const router = useRouter();
   const root = useRef<HTMLElement>(null);
   const pageCount = Math.ceil(projects.length / 4);
   const tabletPageCount = Math.ceil(projects.length / 2);
@@ -172,6 +174,8 @@ export default function SelectedProjects({ paused }: { paused: boolean }) {
       <div className="project-fan">
         {projects.map((project, index) => <article className="project-card" key={project.slug} data-project-index={index + 1}>
           <Link className="project-card-link" href={'/projects/' + project.slug}
+            onPointerEnter={() => router.prefetch('/projects/' + project.slug)}
+            onFocus={() => router.prefetch('/projects/' + project.slug)}
             aria-label={project.title}
             aria-describedby={`project-description-${project.slug}`}>
             <div className="project-card-inner">

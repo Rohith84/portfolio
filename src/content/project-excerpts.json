@@ -55,12 +55,12 @@
     "url": "https://github.com/Rohith84/buy-or-wait-agent-hackerrank-orchestrate-sep26/blob/f095326434c5f2bffdb7fc73d809b69e0a75d25a/code/engine/plan_ranker.py#L29-L36",
     "note": "Safe candidates are sorted lexicographically. A lower cost only breaks a tie after the deadline and spending-change criteria agree."
   },
-  "ghost-data-still-exists": {
-    "file": "code/state/reconstruct.py",
-    "line": 251,
+  "are-the-campaigns-working": {
+    "file": "code/main.py",
+    "line": 546,
     "language": "Python",
-    "code": "if f.record_timestamp:\n    rec_dt = parse_iso8601(f.record_timestamp)\n    if rec_dt and audit_at_dt and rec_dt > audit_at_dt:\n        continue  # Excluded future-dated record",
-    "url": "https://github.com/Rohith84/Ghost-Data-Still-Exists-/blob/1169b8da7f6fbd7a8af5a819c544765cfbb2b5f4/code/state/reconstruct.py#L251-L254",
-    "note": "A timestamp inside an evidence record can disqualify it even after the enclosing evidence has been linked to the case."
+    "code": "rationale = render_verified_rationale(reg, decision)\ngate = validate_hardened_output(reg, decision, rationale)\nsc_gate = validate_and_resolve_claims(reg, claim_bundle, decision=decision, require_nonempty_claims=True)\ncombined_issues = list(gate.get(\"issues\") or []) + list(sc_gate.get(\"issues\") or [])\ngate = {\"passed\": len(combined_issues) == 0, \"issues\": combined_issues}\nif gate[\"passed\"]:\n    break",
+    "url": "https://github.com/Rohith84/Are-the-Campaigns-Working/blob/c1404c10235638dd62639409cd81c0256d45fa8b/code/main.py#L546-L558",
+    "note": "Deterministic rendering, hardened output validation, and typed StructuredClaimBundle verification run together before an accepted row can leave the loop."
   }
 }

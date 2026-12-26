@@ -26,9 +26,9 @@ export const education: EducationRecord = {
   startDate: '2024',
   expectedGraduationDate: '2028',
   editorialStatement: {
-    firstLine: 'Theory in the classroom.',
-    secondLineLead: 'Practice ',
-    secondLineEmphasis: 'everywhere else.',
+    firstLine: 'A foundation for',
+    secondLineLead: '',
+    secondLineEmphasis: 'bigger ideas.',
   },
   cgpa: { value: '7.71', scale: '/10' },
 };

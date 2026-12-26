@@ -1,5 +1,21 @@
 type Pair = [string, string];
 type Row = [string, string, string];
+export type Publication = {
+  badge: string;
+  title: string;
+  journal: string;
+  year: string;
+  publishedDate: string;
+  volumeIssue: string;
+  pages: string;
+  doi: string;
+  url: string;
+  authors: string[];
+  contributionsTitle: string;
+  contributions: string[];
+  resultsNote: string;
+  results: Pair[];
+};
 export type Study = {
   discipline: string;
   accent: string;
@@ -17,6 +33,7 @@ export type Study = {
   validation: string;
   outcome: string;
   metrics?: Pair[];
+  publication?: Publication;
   limit: string;
   proposals: string[];
 };
@@ -49,6 +66,35 @@ export const studies: Record<string, Study> = {
     decisions:[['Separate predictors','Each input has its own feature representation.','The two branches do not combine evidence into a joint diagnosis.'],['Route before classification','Each specialist uses its own label space.','A modality error can send a valid image to the wrong classifier.'],['Return term matches','The caller can inspect how submitted symptoms were interpreted.','Approximate spelling matches can change the meaning of an input.']],
     validation:'The API enforces a 16 MB request limit and checks missing inputs and file extensions. The repository contains symptom, fuzzy-match, router and model-loading checks. Clinical evaluation and a fresh inference-suite run are unverified.',
     outcome:'The demonstration supports two distinct inference workflows and exposes how symptom terms map to its training vocabulary.',
+    publication:{
+      badge:'Officially Published',
+      title:'AI Disease Recognition System using Machine Learning',
+      journal:'International Journal of Engineering & Extended Technologies Research (IJEETR)',
+      year:'2026',
+      publishedDate:'28 March 2026',
+      volumeIssue:'Volume 8, Issue 2 (2026)',
+      pages:'707–717',
+      doi:'10.15662/IJEETR.2026.0802025',
+      url:'https://ijeetr.com/index.php/ijeetr/article/view/396',
+      authors:['Madhuramya R','Rohith M','Vasanthkumar R','Siva Velan A'],
+      contributionsTitle:'Dual-Diagnosis Framework',
+      contributions:[
+        'Symptom-based disease prediction covering 41 categories',
+        'Ensemble ML experimentation using Random Forest, SVM, Decision Tree and Naive Bayes',
+        'Pneumonia detection using deep learning and transfer learning',
+        'Evaluation of VGG16, ResNet50 and baseline CNN architectures',
+        'Grad-CAM visual explanations for model interpretability',
+        'Integration of symptom and medical-image analysis',
+      ],
+      resultsNote:'Results reported in the published IJEETR paper (experimental study benchmarks, not independently verified production performance):',
+      results:[
+        ['85.3%','Random Forest symptom prediction accuracy'],
+        ['93.7%','ResNet50 pneumonia detection accuracy'],
+        ['0.96','Pneumonia detection AUC'],
+        ['94.1%','Combined hybrid system accuracy'],
+        ['2.1s','Average web interface response time'],
+      ],
+    },
     limit:'The specialist path clamps the displayed confidence to 80–95%. That percentage has no established clinical interpretation. Dataset provenance and external generalization remain unverified.',
     proposals:['Report model availability and fallback mode explicitly with every prediction.','Evaluate modality routing and each specialist separately on a documented held-out set.']
   },
@@ -131,21 +177,22 @@ export const studies: Record<string, Study> = {
     limit:'The result depends on the evidence window, extracted facts and modeled future flows. The saved counts describe challenge decisions and do not measure real-world financial outcomes.',
     proposals:['Measure how changes in uncertain payment dates affect plan eligibility.','Add explanations for the first ranking criterion that separates the two best feasible plans.']
   },
-  'ghost-data-still-exists':{
-    discipline:'Data privacy / deletion auditing',accent:'#a5eed4',question:'The deletion ticket is closed. What still exists?',
-    problem:'A completed ticket can coexist with a surviving record, an active feed or a restorable copy. An auditor also needs to know what could be established at a particular time, since evidence gathered later can change the apparent answer.',
-    constraint:'Resolve the subject, restrict evidence to the audit cutoff and distinguish observed findings from proposed remediation and subsequent verification.',
-    solution:'The October HackerRank Orchestrate submission uses deterministic stages to reconstruct resource state. Its output binds a deletion verdict to an ordered set of findings, actions and checks.',
-    components:[['Identity and intent','Classify requests and resolve the identities relevant to each case.','Python'],['Evidence index','Extract facts, retain their provenance and link them to subjects and resources.','Python / indexed facts'],['State reconstructor','Evaluate existence, exposure, active processing and restore access at audit time.','Typed resource states'],['Planner and validator','Generate ordered steps and check the resulting submission contract.','Python / CSV / JSON']],
-    stages:[['Determine scope','Request classification establishes intent. Identity resolution supplies the subject links used when matching evidence across systems.'],['Extract and time-bound facts','The evidence index supplies linked observations. Capture times and individual record timestamps constrain what the reconstructor can use for the audit.'],['Evaluate each resource','The reconstructor compares observed state with deletion rules. Remaining data, exposed fields, continuing feeds and accessible restores can require different findings.'],['Plan corrective work','The planner translates findings into remediation and verification steps. Disabling an active flow or blocking a restore addresses a path by which data could reappear.'],['Validate the submission','The generator writes a verdict and JSON step list per case. The validator checks case coverage, allowed statuses, evidence references, consecutive numbering, phase order and operation order.']],
-    contract:{columns:['Output field','Type','Purpose'],rows:[['case_id','string','Links one output row to its request'],['deletion_status','enum','COMPLETE, INCOMPLETE or NOT_APPLICABLE'],['steps_json','JSON array in CSV','Ordered findings, remediation and verification']]},
-    example:{caption:'One incomplete audit · first three steps, identifiers omitted',text:"[\n  {\n    \"phase\": \"FINDING\",\n    \"operation\": \"REPORT_REMAINING_RECORD\",\n    \"state\": \"PRESENT\"\n  },\n  {\n    \"phase\": \"REMEDIATION\",\n    \"operation\": \"DELETE_RECORD\",\n    \"state\": \"ABSENT\"\n  },\n  {\n    \"phase\": \"VERIFICATION\",\n    \"operation\": \"VERIFY_RECORD_ABSENT\",\n    \"state\": \"ABSENT\"\n  }\n]"},
-    data:'Evidence and system activity are interpreted against deletion rules and the request’s audit timestamp. The submitted evaluation reports zero model API calls. Identity matching, classification, reconstruction and planning in that run were algorithmic stages.',
-    decisions:[['Filter individual record times','An eligible evidence bundle can still contain a future-dated record.','Missing or ambiguous timestamps constrain the reconstruction.'],['Represent four state dimensions','A hidden record and a restorable copy warrant different actions.','Matching requires both resource-level evidence and the applicable rule.'],['Validate phase order','Consumers can distinguish observed findings from prospective checks.','A structurally valid plan can still contain the wrong substantive steps.']],
-    validation:'The project validator accepted all 518 saved submission rows in a local validator run against the saved output. The project-authored evaluation compared its diagnostic output with 32 reference cases. The two checks answer different questions.',
-    outcome:'All diagnostic statuses matched. Exact agreement dropped when every ordered step and field had to match the reference.',
-    metrics:[['518','Rows passing local output validation'],['32 / 32','Status matches in the reported diagnostic evaluation'],['24 / 32','Exact full-row matches on those cases']],
-    limit:'Evidence bounds the verdict. Missing sources can leave unknown state, and the diagnostic sample cannot establish accuracy on every submission row. Proposed remediation does not establish that a live system executed it.',
-    proposals:['Group diagnostic mismatches by resource dimension and phase to isolate ordering errors.','Test new source formats against adversarial identity and conflicting-timestamp fixtures.']
+  'are-the-campaigns-working':{
+    discipline:'AI marketing decision systems',accent:'#9ec5ff',question:'Which ads earn the remaining budget—and what does the evidence justify?',
+    problem:'A campaign allocation request spans heterogeneous evidence: 8 SQLite tables of deliveries, outcomes, secondary guardrails, spending caps, video segment engagement, and A/B comparisons alongside 88 image/video creatives. Using stale or post-cutoff snapshots, misreading a pending limit as zero, or letting an LLM invent allocation math invalidates the plan.',
+    constraint:'Evaluate strictly using facts reported by as_of, optimize exact Decimal/Fraction allocations within scope and ad caps, inspect creatives when visuals matter, and validate every numerical and structural claim.',
+    solution:'The pipeline separates deterministic math from model reasoning: FactRegistry prefetches time-bounded evidence from SQLite and solves allocations exactly, Gemini 3.1 Flash Lite runs a bounded 6-round tool/VLM loop to compose structured claims and recommendations, and an independent evaluator verifies optimality and rubric grounding.',
+    components:[['Evidence & FactRegistry','Loads 8 read-only SQLite DBs & campaign briefs at as_of into immutable F_* facts.','Python / SQLite (?mode=ro)'],['Optimization & Terms','Parses signed terms, RapidOCR/single-image limits, and solves exact greedy/DFS/reservation plans.','Decimal / Fraction / RapidOCR'],['Agent & VLM Inspector','Runs bounded 6-round tool loop + OpenCV frame extraction with sha256 MediaCache.','Gemini 3.1 Flash Lite / OpenCV'],['Claims, Gate & Evaluator','Verifies StructuredClaimBundle, consistency rules, and zero-shared-code IndependentRawEvaluator.','Pydantic v2 / FROZEN_RUBRIC v2']],
+    stages:[['Prefetch & Lock Evidence','LockedRequest freezes request fields while build_fact_registry queries the 8 read-only SQLite tables and 30 campaign briefs with reported_on <= as_of filtering and unsettled/pending status classification.'],['Solve Commercial & Budget Plan','Deterministic parsing and optional Gemini extraction resolve signed per-unit contributions and reservation clauses; core.py computes exact allocations using global greedy fill-to-cap spillover, indivisible DFS, or reservation mode.'],['Run Bounded Tool & VLM Loop','When analyze_request_requirements detects creative, video, A/B, or peer needs, SharedLLMClient runs up to 6 rounds calling inspect_creative_copy, OpenCV-backed inspect_creative_media, get_ab_comparison, get_peer_benchmarks, and get_video_segments.'],['Compose & Validate Claims','The model returns ProductionDecisionSchema (plus StructuredClaimBundle). validate_and_resolve_claims, validate_hardened_output, and consistency checks verify entity IDs, percentages_match tolerances, and formula rules with up to 1 bounded repair retry.'],['Audit & Export Independently','IndependentRawEvaluator re-reads raw SQLite with zero shared code from core.py, checks budget reconciliation and optimality, pairs with optional FROZEN_RUBRIC v2 semantic judging, and writes atomic UTF-8 output.csv rows.']],
+    agents:[['FactRegistry Prefetch','CSV request + 8 SQLite DBs','Temporal filtering, snapshot dedup, F_ALLOC solve','Immutable F_* fact table'],['Commercial Extractor','Question + ad_limits.reason','Date/net-incentive parsing + Gemini schema extract','F_SIGNED_TERMS + reservation mode'],['6-Round Tool & VLM Loop','FactRegistry + media_path','OpenCV ms frame slicing, sha256 cache, A/B pooling','VisualObservation + tool traces'],['Decision Composer','Facts + tool/visual traces','Drafts recommendations, test plans & StructuredClaimBundle','ProductionDecisionSchema'],['Quality & Claim Gate','Rendered rationale + claims','validate_hardened_output + percentages_match + formula check','PASS or bounded 1-retry prompt'],['Independent Evaluator','Raw SQLite + output_row','Reconstructs truth independently + optional rubric judge','Det / Sem PASS, FAIL or INCOMPLETE']],
+    contract:{columns:['output.csv / Trace Field','Type','Validation Contract'],rows:[['allocations_json','JSON array','Matches exact Decimal/Fraction optimal plan within scope and ad caps'],['unallocated_budget_usd','number','Exact remainder: budget_usd - sum(allocations)'],['decision_metrics_json','JSON array','Confirmed metrics, or null when secondary status is pending/unavailable'],['structured_claims','StructuredClaimBundle','Verified against FactRegistry IDs, entity IDs, and tolerances']]},
+    example:{caption:'Sample validated allocation contract · Starbucks delivery_03 (worked challenge schema)',text:'{\n  "allocations": [{"ad_variant_id": "ad_12", "scope": {"scope_id": "scope_110"}, "allocation_usd": 55}],\n  "creative_recommendations": [{\n    "ad_variant_id": "ad_13",\n    "element": "video opening",\n    "proposed_change": "Open with the Order ahead in the app phone shot.",\n    "reference": "00:03-00:04"\n  }],\n  "status": "quality_gate_pass"\n}'},
+    data:'All campaign metrics, deliveries, limits, A/B comparisons, and 88 media files (60 JPEGs and 28 MP4 videos verified 0 missing across 594 millisecond video-segment rows) come strictly from the challenge dataset snapshots up to as_of; no external ad network APIs are called.',
+    decisions:[['Separate solver math from LLM','Exact Decimal/Fraction optimization prevents allocation hallucinations and budget drift.','Creative or contextual blocks flagged later require re-running the deterministic solver.'],['Mandatory sha256 MediaCache','Caches OpenCV frame observations by media digest, model, prompt version, and ms window.','Stale keys require explicit invalidation when preprocessing changes.'],['IndependentRawEvaluator boundary','Zero imports from core.py guarantees a shared bug cannot silently grade itself as passing.','Entity-resolution helpers must stay synchronized between main.py and evaluator.py.']],
+    validation:'Development validation verified 25/25 exact allocation matches (after adding within-scope spillover in v2) and 11/11 local regression suites passing offline. Post-fix Stage A live regression on Gemini 3.1 Flash Lite scored 2/3 overall PASS (syn_p9_10 and syn_p9_09 passed on attempt 1 with 0 repairs).',
+    outcome:'Demonstrated first-attempt deterministic + semantic PASS on held diagnostic cases while exposing a concrete shorthand ad-ID sync bug on syn_p9_02 before full 500-case scoring.',
+    metrics:[['25 / 25','Dev sample exact allocation match'],['11 / 11','Offline unit & regression suites'],['2 / 3','Live Stage A PASS (syn_p9_09, syn_p9_10)']],
+    limit:'Following the 2/3 Stage A gate and remaining 85/102 cumulative request budget ($0.0882 / $0.15 USD), Stage B and the 500-case live LLM run remain gated; deterministic offline CSV exports carry INCOMPLETE semantic status, and syn_p9_02 awaits syncing shorthand ID resolution into evaluator.py.',
+    proposals:['Mirror resolve_shorthand_ad_id() inside IndependentRawEvaluator so campaign-scoped shorthand IDs reconstruct identically.','Run Stage B fresh qualification (8 cases) once Stage A reaches 3/3 PASS within quota bounds.']
   }
 };

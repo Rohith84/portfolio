@@ -1,0 +1,14 @@
+.ts-loading { min-height:100svh; background:#f5f4ef; color:#1b2220; }
+.ts-loading-pill { border-radius:30px; background:#1b2220; color:#fff; padding:10px 18px; }
+.ts-loading-title,.ts-loading-copy i,.ts-loading-facts i,.ts-loading-section i { display:block; background:linear-gradient(90deg,#e8e8df 25%,#f0f0e9 42%,#e8e8df 63%); background-size:300% 100%; animation:ts-loading-shimmer 1.2s ease-in-out infinite; }
+.ts-loading-title { width:min(72vw,850px); height:clamp(54px,8vw,110px); margin:clamp(34px,5vw,72px) 0 32px; }
+.ts-loading-copy { width:min(43vw,520px); display:grid; gap:10px; }
+.ts-loading-copy i { height:13px; }
+.ts-loading-copy i:last-child { width:68%; }
+.ts-loading-facts { display:flex; gap:clamp(28px,6vw,90px); border-top:1px solid #b9bcb3; margin-top:clamp(42px,7vw,100px); padding-top:18px; }
+.ts-loading-facts i { width:clamp(90px,14vw,190px); height:26px; }
+.ts-loading-section { border-top:1px solid #b9bcb3; padding:clamp(45px,7vw,100px) 5.3vw; display:grid; gap:14px; }
+.ts-loading-section i { height:14px; width:min(66vw,760px); }
+.ts-loading-section i:last-child { width:min(48vw,560px); }
+@keyframes ts-loading-shimmer { to { background-position:-150% 0; } }
+@media(prefers-reduced-motion:reduce) { .ts-loading-title,.ts-loading-copy i,.ts-loading-facts i,.ts-loading-section i { animation:none; } }

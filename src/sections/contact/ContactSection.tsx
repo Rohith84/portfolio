@@ -93,6 +93,7 @@ export default function ContactSection({ paused = false }: { paused?: boolean })
     const element = section.current;
     if (!element) return;
     const pin = ScrollTrigger.create({
+      id: 'contact-pin',
       trigger: element,
       start: 'top top',
       // Lusion's 3.5-viewport Contact region includes one viewport of artwork.
@@ -144,19 +145,21 @@ export default function ContactSection({ paused = false }: { paused?: boolean })
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const gl = surface.getContext('webgl2', { antialias: true, alpha: false });
     if (!gl || !gl.getExtension('EXT_color_buffer_float')) return;
-    const side = 40;
+    // A lighter bed keeps the lower edge and both sides from crowding the title
+    // at the end of the pinned Contact sequence.
+    const side = 32;
     const count = side * side;
     const vertex = 'void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}';
     const common = 'uniform sampler2D state;uniform float aspect,spacing,dt;uniform vec4 stroke;uniform float strokeActive;';
     const step = compileProgram(gl, vertex, common + `out vec4 result;
       void main(){ivec2 uv=ivec2(gl_FragCoord.xy);vec4 s=texelFetch(state,uv,0);vec2 a=vec2(0,-1.8);
-      for(int y=0;y<40;y++)for(int x=0;x<40;x++){vec4 b=texelFetch(state,ivec2(x,y),0);vec2 d=s.xy-b.xy;
+      for(int y=0;y<32;y++)for(int x=0;x<32;x++){vec4 b=texelFetch(state,ivec2(x,y),0);vec2 d=s.xy-b.xy;
       float r=length(d);if(r>0.000001&&r<spacing*1.55){float w=1.-r/(spacing*1.55);a+=d/r*w*w*150.+(b.zw-s.zw)*w*7.;}}
       vec2 d=s.xy-stroke.xy;float r=length(d);float influence=exp(-r*r/.024)*strokeActive;
       a+=influence*(d/max(.003,r)*10.+stroke.zw*7.);s.zw=(s.zw+a*dt)*exp(-dt*.7);s.xy+=s.zw*dt;
       if(s.x<0.||s.x>aspect)s.z*=-.5;if(s.y<0.||s.y>1.15)s.w*=-.35;s.xy=clamp(s.xy,vec2(0),vec2(aspect,1.15));result=s;}`);
     const paint = compileProgram(gl, common + `uniform float height;flat out int kind;out float angle;
-      void main(){int id=gl_VertexID;vec4 s=texelFetch(state,ivec2(id%40,id/40),0);gl_Position=vec4(s.x/aspect*2.-1.,s.y*2.-1.,0,1);
+      void main(){int id=gl_VertexID;vec4 s=texelFetch(state,ivec2(id%32,id/32),0);gl_Position=vec4(s.x/aspect*2.-1.,s.y*2.-1.,0,1);
       float rnd=fract(sin(float(id)*12.31)*4517.);gl_PointSize=clamp(height*spacing*(.48+rnd*.26),3.,27.);kind=id%4;angle=float(id)+s.x*5.+s.y*4.;}`,
       `flat in int kind;in float angle;out vec4 color;void main(){vec2 p=(gl_PointCoord-.5)*2.;p=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*p;
       float d=length(p)-.76;if(kind==1)d=max(abs(p.x),abs(p.y))-.63;if(kind==2)d=max(abs(p.x)*.87+p.y*.5-.38,-p.y-.64);
@@ -199,7 +202,9 @@ export default function ContactSection({ paused = false }: { paused?: boolean })
     target.addEventListener('pointermove', move, { passive: true }); target.addEventListener('pointerdown', move, { passive: true }); target.addEventListener('pointerleave', leave); target.addEventListener('pointerup', pointerUp);
     const resize = () => { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); surface.width = Math.round(element.clientWidth * dpr); surface.height = Math.round(element.clientHeight * dpr); };
     const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(element); resize();
-    const visibilityObserver = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (!visible) { cancelAnimationFrame(frame); frame = 0; } else if (!frame) frame = requestAnimationFrame(render); }); visibilityObserver.observe(element);
+    // Wait until Contact occupies most of the viewport before starting the bed;
+    // this avoids particles appearing while the previous section is still in view.
+    const visibilityObserver = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (!visible) { cancelAnimationFrame(frame); frame = 0; } else if (!frame) frame = requestAnimationFrame(render); }, { threshold: .9 }); visibilityObserver.observe(element);
     const visibility = () => { if (document.hidden || paused || reduced.matches) { cancelAnimationFrame(frame); frame = 0; } else if (visible && !frame) frame = requestAnimationFrame(render); };
     document.addEventListener('visibilitychange', visibility); reduced.addEventListener('change', visibility);
     const render = (now: number) => {
@@ -221,7 +226,6 @@ export default function ContactSection({ paused = false }: { paused?: boolean })
         </span>)}{' '}</span>)}
       </span>)}
     </h2>
-    <span className="contact-marker contact-marker-one" aria-hidden="true">+</span><span className="contact-marker contact-marker-two" aria-hidden="true">+</span>
     <canvas ref={canvas} className="contact-particles" aria-label="Interactive particle surface" />
     <a className="contact-continue" href="#footer" onClick={event => { event.preventDefault(); document.getElementById('footer')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}><span>↓</span> CONTINUE TO SCROLL <span>↓</span></a>
     <span id="contact-end" className="contact-end" aria-hidden="true" />

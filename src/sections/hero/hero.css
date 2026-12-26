@@ -1,0 +1,422 @@
+/* Scoped styles for integrated hand-drawn Hero, top-right Nav, and dark About section */
+
+.siman-nav {
+  position: fixed;
+  top: clamp(18px, 2.8vh, 28px);
+  right: clamp(24px, 4.2vw, 60px);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 34px);
+  pointer-events: auto;
+}
+
+.siman-nav-link {
+  position: relative;
+  color: #e4e6ef;
+  text-decoration: none;
+  font-family: var(--font-cutive-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  padding: 4px 0;
+  transition: color 0.3s ease, opacity 0.25s ease;
+}
+
+.siman-nav.is-light .siman-nav-link {
+  color: #22201c;
+}
+
+.siman-nav.is-contact .siman-nav-link {
+  color: #171717;
+}
+
+.siman-nav.is-contact .siman-nav-link:hover,
+.siman-nav.is-contact .siman-nav-link:focus-visible {
+  color: #5a5d66;
+  opacity: 1;
+}
+
+.siman-nav.is-contact .siman-nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.siman-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.siman-nav-link:hover {
+  opacity: 0.72;
+}
+
+.siman-nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* HERO */
+.siman-hero-stage {
+  position: relative;
+  height: 150vh;
+  background-color: #f5f1e8;
+  color: #22201c;
+}
+
+.siman-hero-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #f5f1e8;
+}
+
+.siman-hero-viewport::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: radial-gradient(
+    ellipse 95% 75% at 72% 24%,
+    #ffffff 0%,
+    #fcfaf4 62%,
+    #f3ede0 100%
+  );
+}
+
+.siman-paper-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: multiply;
+}
+
+.siman-landscape-root {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#siman-landscape-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.siman-hero-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(20px, 4vw, 64px);
+  padding: clamp(56px, 8.6vh, 88px) clamp(24px, 4.2vw, 60px) 0;
+}
+
+.siman-hero-headline {
+  margin: 0;
+  font-family: var(--font-eb-garamond), Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(44px, 6.4vw, 98px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: #22201c;
+  max-width: 13ch;
+}
+
+.siman-hero-headline .line {
+  display: block;
+}
+
+.siman-role-stage {
+  position: relative;
+  display: inline-block;
+}
+
+.siman-role-reserve {
+  visibility: hidden;
+  user-select: none;
+}
+
+.siman-role-live {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+.siman-cursor {
+  display: inline-block;
+  margin-left: 0.04em;
+  font-weight: 400;
+  animation: simanCursorBlink 1.05s step-end infinite;
+}
+
+@keyframes simanCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.siman-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.siman-hero-description {
+  margin: clamp(8px, 1.2vh, 14px) 0 0;
+  max-width: 34ch;
+  font-family: var(--font-cutive-mono), ui-monospace, Menlo, monospace;
+  font-size: clamp(12px, 0.94vw, 14.5px);
+  line-height: 1.6;
+  color: #5d584f;
+  text-align: right;
+}
+
+.siman-transition-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(180deg, #161513 0%, #090a0e 100%);
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* DARK ABOUT SECTION */
+#about.siman-about-section,
+.siman-about-section {
+  position: relative;
+  top: auto;
+  min-height: 100svh;
+  background-color: #090a0e;
+  color: #e4e6ef;
+  padding: clamp(5rem, 12vh, 9rem) clamp(24px, 4.2vw, 60px) clamp(4rem, 10vh, 8rem);
+  overflow: hidden;
+  font-family: Geist, Arial, sans-serif;
+}
+
+.siman-about-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 55% at 22% 18%, rgba(166, 181, 198, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 82% 82%, rgba(130, 148, 172, 0.05) 0%, transparent 70%);
+}
+
+.siman-about-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 7vh, 84px);
+}
+
+.siman-about-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.siman-about-kicker {
+  font-family: var(--font-cutive-mono), ui-monospace, Menlo, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  color: #8e92a2;
+}
+
+.siman-about-lead {
+  margin: 0;
+  max-width: 36ch;
+  font-size: clamp(32px, 4.1vw, 62px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.siman-about-word {
+  display: inline-block;
+}
+
+.siman-about-lead em {
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #e4e6ef;
+}
+
+.siman-about-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 44px);
+  border-top: 1px solid rgba(228, 230, 239, 0.12);
+  padding-top: clamp(28px, 4vh, 44px);
+}
+
+.siman-about-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.siman-pillar-num {
+  font-family: var(--font-cutive-mono), ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #8e92a2;
+}
+
+.siman-about-pillar h3 {
+  margin: 0;
+  font-size: clamp(16px, 1.2vw, 19px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: #ffffff;
+  min-height: 2.6em;
+  white-space: normal;
+  text-wrap: balance;
+  transition: filter 180ms ease;
+}
+
+.siman-about-pillar p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #8e92a2;
+}
+
+.siman-about-pillar:hover h3,
+.siman-about-pillar:focus-within h3 {
+  filter: brightness(1.3);
+}
+
+.siman-about-story {
+  max-width: 60ch;
+  padding: clamp(6px, 1.2vh, 14px) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.siman-about-story p {
+  margin: 0;
+  font-size: clamp(17px, 1.45vw, 21px);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.012em;
+  color: #9ea3b3;
+}
+
+.siman-about-story em {
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  font-style: italic;
+  font-size: 1.08em;
+  color: #e4e6ef;
+}
+
+.siman-about-closing {
+  margin: 0;
+  align-self: flex-end;
+  max-width: 28ch;
+  text-align: right;
+  font-size: clamp(24px, 2.7vw, 42px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
+  color: #e4e6ef;
+}
+
+@media (max-width: 1024px) {
+  .siman-about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .siman-hero-headline {
+    font-size: clamp(42px, 7.2vw, 74px);
+  }
+  .siman-hero-description {
+    max-width: 28ch;
+  }
+}
+
+@media (max-width: 720px) {
+  .siman-nav {
+    gap: 16px;
+  }
+  .siman-nav-link {
+    font-size: 11px;
+  }
+  .siman-hero-content {
+    flex-direction: column;
+    gap: 16px;
+    padding-top: clamp(64px, 9.5vh, 84px);
+  }
+  .siman-hero-headline {
+    font-size: clamp(40px, 11.8vw, 56px);
+  }
+  .siman-hero-description {
+    text-align: left;
+    max-width: 34ch;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .siman-about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .siman-about-pillar h3 {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siman-cursor {
+    animation: none;
+    display: none;
+  }
+  .siman-hero-headline,
+  .siman-hero-description,
+  .siman-about-lead,
+  .siman-about-word,
+  .siman-about-pillar,
+  .siman-about-story,
+  .siman-about-closing {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

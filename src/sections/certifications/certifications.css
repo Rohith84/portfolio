@@ -117,7 +117,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   border-radius: 15px;
   image-rendering: auto;
@@ -149,14 +149,46 @@
 .cert-meta span { padding-inline: .12em; }
 .cert-name {
   align-self: start;
-  height: 1.03em;
+  display: flex;
+  align-items: center;
+  height: 1.15em;
   overflow: hidden;
   margin: 10px 0 0;
-  font-size: clamp(18px, 6.8cqw, 46px);
-  line-height: 1.03;
+  font-size: clamp(18px, 6.2cqw, 38px);
+  line-height: 1.15;
   letter-spacing: 0;
   font-weight: 400;
   white-space: nowrap;
+}
+.cert-title-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.cert-name.is-marquee .cert-title-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 92%, transparent 100%);
+}
+.cert-title-track {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  will-change: transform;
+}
+.cert-name.is-marquee .cert-title-copy {
+  padding-right: 2.5rem;
+}
+.cert-name.is-marquee .cert-title-track {
+  animation: cert-marquee var(--cert-marquee-dur, 12s) linear infinite;
+}
+.cert-item:hover .cert-name.is-marquee .cert-title-track,
+.cert-item:focus-within .cert-name.is-marquee .cert-title-track,
+.cert-grid[data-paused="true"] .cert-name.is-marquee .cert-title-track {
+  animation-play-state: paused;
+}
+@keyframes cert-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 .cert-arrow {
   display: inline-block;

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -18,9 +18,34 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'sh
 export default function CertificationGallery({ complete = false, paused = false }) {
   const root = useRef<HTMLElement>(null);
   const [selection, setSelection] = useState<{ certificate: Certification; opener: HTMLButtonElement } | null>(null);
+  const [marqueeIds, setMarqueeIds] = useState<Record<string, number>>({});
   const items = complete ? all : featured;
   const Heading = complete ? 'h1' : 'h2';
   const ItemHeading = complete ? 'h2' : 'h3';
+
+  useEffect(() => {
+    const container = root.current;
+    if (!container) return;
+    const measure = () => {
+      const next: Record<string, number> = {};
+      container.querySelectorAll<HTMLElement>('.cert-name[data-cert-id]').forEach(heading => {
+        const id = heading.dataset.certId;
+        const viewport = heading.querySelector<HTMLElement>('.cert-title-viewport');
+        const copy = heading.querySelector<HTMLElement>('.cert-title-copy');
+        if (!id || !viewport || !copy) return;
+        const overflow = copy.scrollWidth - viewport.clientWidth;
+        if (overflow > 2) {
+          next[id] = Math.max(8, Math.round(copy.scrollWidth / 42));
+        }
+      });
+      setMarqueeIds(next);
+    };
+    measure();
+    if (document.fonts?.ready) document.fonts.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, [complete]);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
@@ -120,10 +145,31 @@ export default function CertificationGallery({ complete = false, paused = false 
             <p className="cert-meta">{certificate.issuer}{certificate.issueDate &&
               <> <span aria-hidden="true">·</span> <time dateTime={certificate.issueDate}>
                 {dateFormat.format(new Date(certificate.issueDate))}</time></>}</p>
-            <ItemHeading className="cert-name" aria-label={certificate.displayTitle ?? certificate.title}>
+            <ItemHeading
+              className={`cert-name${marqueeIds[certificate.id] ? ' is-marquee' : ''}`}
+              data-cert-id={certificate.id}
+              style={
+                marqueeIds[certificate.id]
+                  ? ({ '--cert-marquee-dur': `${marqueeIds[certificate.id]}s` } as React.CSSProperties)
+                  : undefined
+              }
+              aria-label={certificate.displayTitle ?? certificate.title}
+            >
               <span className="cert-arrow" aria-hidden="true">▶</span>
-              {(certificate.displayTitle ?? certificate.title).split(/(\s+)/).map((word, index) =>
-                <span className="cert-title-word" aria-hidden="true" key={index}>{word}</span>)}
+              <span className="cert-title-viewport">
+                <span className="cert-title-track">
+                  <span className="cert-title-copy">
+                    {(certificate.displayTitle ?? certificate.title).split(/(\s+)/).map((word, index) =>
+                      <span className="cert-title-word" aria-hidden="true" key={index}>{word}</span>)}
+                  </span>
+                  {marqueeIds[certificate.id] && (
+                    <span className="cert-title-copy" aria-hidden="true">
+                      {(certificate.displayTitle ?? certificate.title).split(/(\s+)/).map((word, index) =>
+                        <span className="cert-title-word" aria-hidden="true" key={`dup-${index}`}>{word}</span>)}
+                    </span>
+                  )}
+                </span>
+              </span>
             </ItemHeading>
           </li>
         ))}

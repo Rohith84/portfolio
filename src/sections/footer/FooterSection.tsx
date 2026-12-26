@@ -168,7 +168,7 @@ export default function FooterSection() {
   }
 
   return (
-    <footer id="footer" className="site-footer" aria-labelledby="footer-title">
+    <footer id="footer" className="site-footer" data-header-theme="contact-light" aria-labelledby="footer-title">
       <div className="site-footer-inner">
         <div className="footer-intro">
           <div className="footer-intro-copy" data-footer-reveal>
